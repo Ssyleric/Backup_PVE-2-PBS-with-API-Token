@@ -19,7 +19,7 @@ Automatically back up the root `/` of the Proxmox VE host to a Proxmox Backup Se
 ## ⚙️ Configuration
 
 ### 🔐 Authentication
-- PBS: `192.168.1.100`
+- PBS: `192.168.10.101`
 - Datastore: `marechal-pve`
 - User: `backup@pbs`
 - Token ID: `pveclient`
@@ -38,7 +38,7 @@ Automatically back up the root `/` of the Proxmox VE host to a Proxmox Backup Se
 
 ## 📩 Example of Telegram notification
 [Thu Apr 24 05:45:37 PM CEST 2025]
-🔄 Starting backup of / to backup@pbs!pveclient@192.168.1.100:marechal-pve as root.pxar (ID: backup)
+🔄 Starting backup of / to backup@pbs!pveclient@192.168.10.101:marechal-pve as root.pxar (ID: backup)
 
 processed 22.9 GiB in 1m, uploaded 19.9 MiB
 root.pxar: reused 32.0 GiB (99.7%)
