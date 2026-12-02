@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # 🔐 Auth avec API Token
-export PBS_REPOSITORY="backup@pbs!pveclient@192.168.1.100:marechal-pve"
+export PBS_REPOSITORY="backup@pbs!pveclient@192.168.10.101:marechal-pve"
 export PBS_PASSWORD="XXXXXX-XXXXXX-XXXXXXXX-XXXXXXX"
 
 PXAR_NAME="root.pxar"
