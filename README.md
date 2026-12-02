@@ -1,42 +1,42 @@
-# 🛡️ Backup PVE vers PBS via Token API
+# 🛡️ PVE backup to PBS through API Token
 
-## 📦 Objectif
+## 📦 Objective
 
-Sauvegarder automatiquement la racine `/` de l'hôte Proxmox VE vers un Proxmox Backup Server en utilisant un **utilisateur dédié avec un token API**, de façon sécurisée, avec **notification Telegram**.
+Automatically back up the root `/` of the Proxmox VE host to a Proxmox Backup Server using a **dedicated user with an API token**, in a secure way, with **Telegram notification**.
 
 ---
 
-## ✅ Fonctionnalités
+## ✅ Features
 
-- 🔐 Authentification via API Token (`backup@pbs!pveclient`)
-- 💾 Backup de `/` sous format `pxar`
-- 📦 Stocké sous l'ID personnalisé `backup`
-- 📩 Envoi du log complet sur Telegram
-- 🧹 Affichage de la stratégie de rétention appliquée
+- 🔐 Authentication through API Token (`backup@pbs!pveclient`)
+- 💾 Backup of `/` in `pxar` format
+- 📦 Stored under the custom ID `backup`
+- 📩 Sending of the complete log on Telegram
+- 🧹 Display of the retention strategy applied
 
 ---
 
 ## ⚙️ Configuration
 
-### 🔐 Authentification
-- PBS : `192.168.1.100`
-- Datastore : `marechal-pve`
-- Utilisateur : `backup@pbs`
-- Token ID : `pveclient`
-- Droits : `DatastoreBackup` sur `/datastore/marechal-pve`
+### 🔐 Authentication
+- PBS: `192.168.1.100`
+- Datastore: `marechal-pve`
+- User: `backup@pbs`
+- Token ID: `pveclient`
+- Rights: `DatastoreBackup` on `/datastore/marechal-pve`
 
-### 📂 Emplacement du script
+### 📂 Location of the script
 `/home/scripts/backup_pve2pbs.sh`
 
 ---
 
-## 🕒 Cron jobs recommandés
+## 🕒 Recommended cron jobs
 
-### 🔁 Sauvegarde les **lundis et jeudis** à **01h50**
+### 🔁 Backup on **Mondays and Thursdays** at **01:50**
 50 1 * * 1,4 bash /home/scripts/backup_pve2pbs.sh
 ---
 
-## 📩 Exemple de notification Telegram
+## 📩 Example of Telegram notification
 [Thu Apr 24 05:45:37 PM CEST 2025]
 🔄 Starting backup of / to backup@pbs!pveclient@192.168.1.100:marechal-pve as root.pxar (ID: backup)
 
@@ -50,17 +50,17 @@ Duration: 81.3s
 
 ---
 
-## 🧠 Astuces
+## 🧠 Tips
 
-- Les sauvegardes sont visibles dans PBS sous : `host/backup`
-- Le token API est plus sécurisé que root@pam et ne nécessite pas de mot de passe PAM
-- L’identifiant `backup` évite l'erreur "owner mismatch" avec root@pam
+- The backups are visible in PBS under: `host/backup`
+- The API token is more secure than root@pam and does not require a PAM password
+- The identifier `backup` avoids the "owner mismatch" error with root@pam
 
 ---
 
-## 🛠️ Dépendances
+## 🛠️ Dependencies
 
-- `proxmox-backup-client` installé sur PVE
-- PBS fonctionnel
-- Token API configuré dans PBS
-- Script Telegram fonctionnel
+- `proxmox-backup-client` installed on PVE
+- Working PBS
+- API token configured in PBS
+- Working Telegram script
